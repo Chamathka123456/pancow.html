@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pancow Learning Hub — The World Is Yours</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+ 
+    :root {
+      --bg: #06080f;
+      --bg2: #0b0f1e;
+      --card: #0f1526;
+      --border: rgba(100,120,255,0.12);
+      --blue: #4f6ef7;
+      --blue-bright: #6e8fff;
+      --cyan: #00d4ff;
+      --pink: #f059d0;
+      --green: #00e5a0;
+      --orange: #ff8c42;
+      --white: #f0f4ff;
+      --muted: rgba(200,210,255,0.45);
+    }
+ 
+    html { scroll-behavior: smooth; }
+ 
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: var(--bg);
+      color: var(--white);
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+ 
+    /* ── ANIMATED BG ── */
+    .bg-orbs {
+      position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      overflow: hidden;
+    }
+    .orb {
+      position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.18;
+      animation: orbFloat 12s ease-in-out infinite alternate;
+    }
+    .orb1 { width: 600px; height: 600px; background: var(--blue); top: -200px; left: -150px; animation-delay: 0s; }
+    .orb2 { width: 500px; height: 500px; background: var(--pink); top: 30%; right: -100px; animation-delay: -4s; }
+    .orb3 { width: 400px; height: 400px; background: var(--cyan); bottom: -100px; left: 30%; animation-delay: -8s; }
+    @keyframes orbFloat {
+      from { transform: translate(0,0) scale(1); }
+      to   { transform: translate(40px,30px) scale(1.08); }
+    }
+ 
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.1rem 3rem;
+      background: rgba(6,8,15,0.75);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+    .logo {
+      display: flex; align-items: center; gap: 0.7rem; text-decoration: none;
+    }
+    .logo-icon {
+      width: 38px; height: 38px;
+    }
+    .logo-text {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.3rem; font-weight: 800;
+      color: var(--white); letter-spacing: 0.02em;
+    }
+    .logo-sub {
+      display: block; font-size: 0.55rem; font-weight: 400;
+      letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--muted);
+    }
+    .nav-links { display: flex; align-items: center; gap: 2rem; list-style: none; }
+    .nav-links a {
+      font-size: 0.85rem; color: var(--muted); text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--white); }
+    .nav-badge {
+      background: linear-gradient(135deg, var(--blue), var(--cyan));
+      color: white; font-size: 0.75rem; font-weight: 600;
+      padding: 0.35rem 1rem; border-radius: 20px;
+    }
+ 
+    /* ── HERO ── */
+    .hero {
+      position: relative; z-index: 1;
+      min-height: 100vh;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 8rem 2rem 4rem;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: rgba(79,110,247,0.12);
+      border: 1px solid rgba(79,110,247,0.3);
+      border-radius: 20px; padding: 0.4rem 1.1rem;
+      font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--blue-bright); margin-bottom: 2rem;
+      animation: fadeUp 0.6s ease both;
+    }
+    .hero-badge span { width: 6px; height: 6px; border-radius: 50%; background: var(--cyan); display: inline-block; animation: pulse 1.5s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+ 
+    .hero h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(3rem, 7vw, 6.5rem);
+      font-weight: 800; line-height: 1.05;
+      background: linear-gradient(135deg, #ffffff 0%, #a0b4ff 50%, var(--cyan) 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+      margin-bottom: 1.5rem;
+      animation: fadeUp 0.6s 0.15s ease both;
+    }
+    .hero p {
+      font-size: 1.1rem; color: var(--muted); max-width: 600px; line-height: 1.75;
+      margin-bottom: 2.8rem;
+      animation: fadeUp 0.6s 0.3s ease both;
+    }
+    .hero-actions {
+      display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;
+      margin-bottom: 4rem;
+      animation: fadeUp 0.6s 0.45s ease both;
+    }
+    .btn-glow {
+      background: linear-gradient(135deg, var(--blue), var(--cyan));
+      color: white; padding: 0.85rem 2.2rem;
+      border-radius: 8px; text-decoration: none;
+      font-weight: 600; font-size: 0.9rem;
+      box-shadow: 0 0 30px rgba(79,110,247,0.35);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-glow:hover { transform: translateY(-2px); box-shadow: 0 0 50px rgba(79,110,247,0.55); }
+    .btn-ghost {
+      border: 1px solid var(--border); color: var(--white);
+      padding: 0.85rem 2.2rem; border-radius: 8px; text-decoration: none;
+      font-size: 0.9rem; transition: border-color 0.2s, background 0.2s;
+    }
+    .btn-ghost:hover { border-color: var(--blue-bright); background: rgba(79,110,247,0.08); }
+ 
+    .hero-stats {
+      display: flex; gap: 3rem; justify-content: center; flex-wrap: wrap;
+      animation: fadeUp 0.6s 0.6s ease both;
+    }
+    .stat-item { text-align: center; }
+    .stat-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 2rem; font-weight: 700; color: var(--white); line-height: 1;
+    }
+    .stat-label { font-size: 0.75rem; color: var(--muted); margin-top: 0.3rem; letter-spacing: 0.05em; }
+ 
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: none; }
+    }
+ 
+    /* ── SUBJECTS ── */
+    #subjects {
+      position: relative; z-index: 1;
+      padding: 5rem 3rem;
+      max-width: 1200px; margin: 0 auto;
+    }
+    .section-tag {
+      font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--blue-bright); margin-bottom: 0.8rem;
+    }
+    .section-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem); font-weight: 700; margin-bottom: 3rem;
+    }
+    .subjects-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
+    }
+    .subject-card {
+      background: var(--card);
+      border: 1px solid var(--border); border-radius: 16px;
+      overflow: hidden; cursor: pointer;
+      transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+      text-decoration: none; color: inherit;
+    }
+    .subject-card:hover { transform: translateY(-6px); border-color: var(--accent-color); }
+    .subject-card[data-subject="biology"] { --accent-color: var(--green); }
+    .subject-card[data-subject="chemistry"] { --accent-color: var(--orange); }
+    .subject-card[data-subject="physics"] { --accent-color: var(--cyan); }
+    .subject-card:hover { box-shadow: 0 20px 60px rgba(0,0,0,0.4), 0 0 0 1px var(--accent-color); }
+ 
+    .subject-img {
+      height: 200px; overflow: hidden; position: relative;
+    }
+    .subject-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+    .subject-card:hover .subject-img img { transform: scale(1.06); }
+    .subject-img-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to bottom, transparent 40%, var(--card));
+    }
+    .subject-body { padding: 1.5rem; }
+    .subject-label {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--accent-color); margin-bottom: 0.6rem;
+    }
+    .subject-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent-color); }
+    .subject-name {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.5rem; font-weight: 700; margin-bottom: 0.5rem;
+    }
+    .subject-desc { font-size: 0.875rem; color: var(--muted); line-height: 1.7; margin-bottom: 1.2rem; }
+    .subject-btn {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      font-size: 0.82rem; font-weight: 600;
+      color: var(--accent-color); text-decoration: none;
+      border: 1px solid var(--accent-color);
+      padding: 0.5rem 1.2rem; border-radius: 6px;
+      transition: background 0.2s, color 0.2s;
+    }
+    .subject-btn:hover { background: var(--accent-color); color: var(--bg); }
+    .subject-btn svg { width: 14px; height: 14px; fill: currentColor; }
+ 
+    /* ── TOPIC PANEL ── */
+    .panel-overlay {
+      position: fixed; inset: 0; z-index: 200;
+      background: rgba(6,8,15,0.85); backdrop-filter: blur(10px);
+      display: flex; align-items: center; justify-content: center;
+      padding: 2rem;
+      opacity: 0; pointer-events: none; transition: opacity 0.3s;
+    }
+    .panel-overlay.open { opacity: 1; pointer-events: all; }
+    .panel {
+      background: var(--bg2); border: 1px solid var(--border); border-radius: 20px;
+      width: 100%; max-width: 800px; max-height: 85vh;
+      overflow-y: auto; padding: 2.5rem;
+      transform: translateY(20px); transition: transform 0.3s;
+    }
+    .panel-overlay.open .panel { transform: none; }
+    .panel-header {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      margin-bottom: 2rem;
+    }
+    .panel-title {
+      font-family: 'Syne', sans-serif; font-size: 1.8rem; font-weight: 700;
+    }
+    .panel-close {
+      background: rgba(255,255,255,0.06); border: none; color: var(--muted);
+      width: 36px; height: 36px; border-radius: 50%; cursor: pointer;
+      font-size: 1.2rem; display: flex; align-items: center; justify-content: center;
+      transition: background 0.2s;
+    }
+    .panel-close:hover { background: rgba(255,255,255,0.12); color: white; }
+ 
+    .topic-list { display: flex; flex-direction: column; gap: 0.8rem; }
+    .topic-item {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 10px; padding: 1.2rem 1.5rem;
+      display: flex; align-items: center; justify-content: space-between;
+      cursor: pointer; transition: border-color 0.2s, background 0.2s;
+    }
+    .topic-item:hover { background: rgba(79,110,247,0.06); border-color: rgba(79,110,247,0.3); }
+    .topic-name { font-weight: 500; font-size: 0.95rem; }
+    .topic-meta { font-size: 0.75rem; color: var(--muted); margin-top: 0.2rem; }
+    .topic-arrow {
+      width: 28px; height: 28px; border-radius: 50%;
+      background: rgba(79,110,247,0.12); border: 1px solid rgba(79,110,247,0.2);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .topic-arrow svg { width: 12px; height: 12px; fill: var(--blue-bright); }
+ 
+    /* ── FEATURES ── */
+    #features {
+      position: relative; z-index: 1;
+      padding: 5rem 3rem;
+      background: linear-gradient(180deg, transparent, rgba(79,110,247,0.04), transparent);
+    }
+    .features-inner { max-width: 1200px; margin: 0 auto; }
+    .features-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem;
+      margin-top: 3rem;
+    }
+    .feat {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1.8rem 1.4rem;
+      transition: transform 0.3s;
+    }
+    .feat:hover { transform: translateY(-4px); }
+    .feat-icon {
+      width: 44px; height: 44px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem; margin-bottom: 1rem;
+    }
+    .feat h3 { font-family: 'Syne', sans-serif; font-size: 1rem; margin-bottom: 0.5rem; }
+    .feat p { font-size: 0.82rem; color: var(--muted); line-height: 1.65; }
+ 
+    /* ── NOTES PREVIEW ── */
+    #notes {
+      position: relative; z-index: 1;
+      padding: 5rem 3rem; max-width: 1200px; margin: 0 auto;
+    }
+    .notes-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem;
+      margin-top: 3rem;
+    }
+    .note-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1.5rem;
+      transition: transform 0.3s, border-color 0.3s;
+    }
+    .note-card:hover { transform: translateY(-4px); border-color: rgba(79,110,247,0.35); }
+    .note-subject {
+      font-size: 0.68rem; font-weight: 600; letter-spacing: 0.12em;
+      text-transform: uppercase; padding: 0.25rem 0.7rem;
+      border-radius: 4px; display: inline-block; margin-bottom: 0.8rem;
+    }
+    .note-title { font-family: 'Syne', sans-serif; font-size: 1rem; margin-bottom: 0.5rem; }
+    .note-preview { font-size: 0.82rem; color: var(--muted); line-height: 1.7; }
+    .note-footer {
+      margin-top: 1rem; padding-top: 0.8rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.72rem; color: var(--muted);
+      display: flex; justify-content: space-between;
+    }
+ 
+    /* ── CTA BANNER ── */
+    .cta-banner {
+      position: relative; z-index: 1;
+      margin: 3rem auto; max-width: 900px; padding: 0 3rem 5rem;
+      text-align: center;
+    }
+    .cta-box {
+      background: linear-gradient(135deg, rgba(79,110,247,0.12), rgba(0,212,255,0.06));
+      border: 1px solid rgba(79,110,247,0.25); border-radius: 20px;
+      padding: 4rem 3rem;
+    }
+    .cta-box h2 {
+      font-family: 'Syne', sans-serif; font-size: 2.2rem; font-weight: 800; margin-bottom: 1rem;
+    }
+    .cta-box p { font-size: 1rem; color: var(--muted); margin-bottom: 2rem; }
+ 
+    /* ── FOOTER ── */
+    footer {
+      position: relative; z-index: 1;
+      background: var(--bg2); border-top: 1px solid var(--border);
+      padding: 3rem; text-align: center;
+    }
+    footer .logo-text { font-size: 1.5rem; }
+    footer p { font-size: 0.8rem; color: var(--muted); margin-top: 0.8rem; }
+    .footer-links {
+      display: flex; gap: 2rem; justify-content: center; margin-top: 1.5rem; flex-wrap: wrap;
+    }
+    .footer-links a { font-size: 0.82rem; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--blue-bright); }
+ 
+    /* ── SCROLL REVEAL ── */
+    .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.6s, transform 0.6s; }
+    .reveal.visible { opacity: 1; transform: none; }
+ 
+    /* ── MOBILE ── */
+    @media (max-width: 900px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+      .subjects-grid, .notes-grid { grid-template-columns: 1fr; }
+      .features-grid { grid-template-columns: 1fr 1fr; }
+      #subjects, #features .features-inner, #notes { padding: 3rem 1.5rem; }
+      .cta-banner { padding: 0 1.5rem 3rem; }
+      .cta-box { padding: 2.5rem 1.5rem; }
+      footer { padding: 2rem 1.5rem; }
+      .hero-stats { gap: 1.8rem; }
+    }
+    @media (max-width: 520px) {
+      .features-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+ 
+<!-- BG ORBS -->
+<div class="bg-orbs">
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+</div>
+ 
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">
+    <svg class="logo-icon" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M40 8 L70 62 L10 62 Z" fill="white" stroke="none"/>
+      <circle cx="54" cy="55" r="7" fill="#4f6ef7"/>
+    </svg>
+    <div>
+      <span class="logo-text">PANCOW</span>
+      <span class="logo-sub">The World Is Yours</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#subjects">Subjects</a></li>
+    <li><a href="#notes">Notes</a></li>
+    <li><a href="#features">Features</a></li>
+    <li><a href="#subjects" class="nav-badge">Start Learning →</a></li>
+  </ul>
+</nav>
+ 
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge"><span></span> Free · No Login Required · Open Access</div>
+  <h1>Pancow<br>Learning Hub</h1>
+  <p>Explore Biology, Chemistry, and Physics through clear notes, topic summaries, and past paper resources — accessible to everyone, instantly.</p>
+  <div class="hero-actions">
+    <a href="#subjects" class="btn-glow">Start Exploring</a>
+    <a href="#notes" class="btn-ghost">Browse Notes</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-item"><div class="stat-num">3</div><div class="stat-label">Subjects</div></div>
+    <div class="stat-item"><div class="stat-num">100%</div><div class="stat-label">Free Access</div></div>
+    <div class="stat-item"><div class="stat-num">0</div><div class="stat-label">Login Needed</div></div>
+    <div class="stat-item"><div class="stat-num">∞</div><div class="stat-label">Resources</div></div>
+  </div>
+</div>
+ 
+<!-- SUBJECTS -->
+<section id="subjects">
+  <div class="section-tag">Explore By Subject</div>
+  <h2 class="section-title reveal">Choose Your <span style="color:var(--blue-bright)">Subject</span></h2>
+  <div class="subjects-grid reveal">
+ 
+    <a class="subject-card" data-subject="biology" href="#" onclick="openPanel('biology'); return false;">
+      <div class="subject-img">
+        <img src="https://images.unsplash.com/photo-1530026405186-ed1f139313f8?w=600&q=80" alt="Biology"/>
+        <div class="subject-img-overlay"></div>
+      </div>
+      <div class="subject-body">
+        <div class="subject-label"><span class="subject-dot"></span>Life Sciences</div>
+        <div class="subject-name">Biology</div>
+        <div class="subject-desc">Study living organisms, their structure, function, evolution, and the intricate processes that sustain life.</div>
+        <span class="subject-btn">
+          Explore Topics
+          <svg viewBox="0 0 24 24"><path d="M8 5l8 7-8 7"/></svg>
+        </span>
+      </div>
+    </a>
+ 
+    <a class="subject-card" data-subject="chemistry" href="#" onclick="openPanel('chemistry'); return false;">
+      <div class="subject-img">
+        <img src="https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?w=600&q=80" alt="Chemistry"/>
+        <div class="subject-img-overlay"></div>
+      </div>
+      <div class="subject-body">
+        <div class="subject-label"><span class="subject-dot"></span>Material Sciences</div>
+        <div class="subject-name">Chemistry</div>
+        <div class="subject-desc">Understand the substances that make up matter, their reactions, properties, and applications in the real world.</div>
+        <span class="subject-btn">
+          Explore Topics
+          <svg viewBox="0 0 24 24"><path d="M8 5l8 7-8 7"/></svg>
+        </span>
+      </div>
+    </a>
+ 
+    <a class="subject-card" data-subject="physics" href="#" onclick="openPanel('physics'); return false;">
+      <div class="subject-img">
+        <img src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=600&q=80" alt="Physics"/>
+        <div class="subject-img-overlay"></div>
+      </div>
+      <div class="subject-body">
+        <div class="subject-label"><span class="subject-dot"></span>Physical Sciences</div>
+        <div class="subject-name">Physics</div>
+        <div class="subject-desc">Explore the fundamental forces and laws of the universe — from subatomic particles to galaxies.</div>
+        <span class="subject-btn">
+          Explore Topics
+          <svg viewBox="0 0 24 24"><path d="M8 5l8 7-8 7"/></svg>
+        </span>
+      </div>
+    </a>
+ 
+  </div>
+</section>
+ 
+<!-- FEATURES -->
+<section id="features">
+  <div class="features-inner">
+    <div class="section-tag reveal">Why Pancow</div>
+    <h2 class="section-title reveal">Built for <span style="color:var(--cyan)">Every Student</span></h2>
+    <div class="features-grid reveal">
+      <div class="feat">
+        <div class="feat-icon" style="background:rgba(0,229,160,0.1)">🔓</div>
+        <h3>No Login Required</h3>
+        <p>Access everything instantly. Just open the link and start learning — no account, no password.</p>
+      </div>
+      <div class="feat">
+        <div class="feat-icon" style="background:rgba(79,110,247,0.1)">📝</div>
+        <h3>Short Notes</h3>
+        <p>Concise, exam-ready summaries of every topic so you can revise quickly and effectively.</p>
+      </div>
+      <div class="feat">
+        <div class="feat-icon" style="background:rgba(0,212,255,0.1)">📄</div>
+        <h3>Past Papers</h3>
+        <p>Practice with real past exam papers to understand question patterns and boost confidence.</p>
+      </div>
+      <div class="feat">
+        <div class="feat-icon" style="background:rgba(240,89,208,0.1)">📱</div>
+        <h3>Mobile Friendly</h3>
+        <p>Perfectly optimized for phones and tablets — study anywhere, any time.</p>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<!-- NOTES PREVIEW -->
+<section id="notes">
+  <div class="section-tag reveal">Study Resources</div>
+  <h2 class="section-title reveal">Latest <span style="color:var(--pink)">Notes & Resources</span></h2>
+  <div class="notes-grid reveal">
+    <div class="note-card">
+      <span class="note-subject" style="background:rgba(0,229,160,0.12);color:var(--green)">Biology</span>
+      <div class="note-title">Cell Structure & Function</div>
+      <div class="note-preview">An overview of eukaryotic and prokaryotic cells, organelles, membrane structure, and cellular processes...</div>
+      <div class="note-footer"><span>Short Notes</span><span>⭐ Essential</span></div>
+    </div>
+    <div class="note-card">
+      <span class="note-subject" style="background:rgba(255,140,66,0.12);color:var(--orange)">Chemistry</span>
+      <div class="note-title">Atomic Structure</div>
+      <div class="note-preview">Protons, neutrons, electrons, electron configuration, periodic trends, and chemical bonding fundamentals...</div>
+      <div class="note-footer"><span>Short Notes</span><span>⭐ Essential</span></div>
+    </div>
+    <div class="note-card">
+      <span class="note-subject" style="background:rgba(0,212,255,0.12);color:var(--cyan)">Physics</span>
+      <div class="note-title">Newton's Laws of Motion</div>
+      <div class="note-preview">Forces, inertia, acceleration, action-reaction pairs, and practical applications in everyday scenarios...</div>
+      <div class="note-footer"><span>Short Notes</span><span>⭐ Essential</span></div>
+    </div>
+    <div class="note-card">
+      <span class="note-subject" style="background:rgba(0,229,160,0.12);color:var(--green)">Biology</span>
+      <div class="note-title">DNA & Genetics</div>
+      <div class="note-preview">DNA replication, transcription, translation, Mendelian genetics, and modern gene theory explained simply...</div>
+      <div class="note-footer"><span>Short Notes</span><span>🔥 Popular</span></div>
+    </div>
+    <div class="note-card">
+      <span class="note-subject" style="background:rgba(255,140,66,0.12);color:var(--orange)">Chemistry</span>
+      <div class="note-title">Chemical Equilibrium</div>
+      <div class="note-preview">Le Chatelier's principle, equilibrium constants (Kc, Kp), and how to solve equilibrium problems step by step...</div>
+      <div class="note-footer"><span>Short Notes</span><span>🔥 Popular</span></div>
+    </div>
+    <div class="note-card">
+      <span class="note-subject" style="background:rgba(0,212,255,0.12);color:var(--cyan)">Physics</span>
+      <div class="note-title">Waves & Optics</div>
+      <div class="note-preview">Wave properties, reflection, refraction, diffraction, interference, and the electromagnetic spectrum...</div>
+      <div class="note-footer"><span>Short Notes</span><span>🔥 Popular</span></div>
+    </div>
+  </div>
+</section>
+ 
+<!-- CTA -->
+<div class="cta-banner">
+  <div class="cta-box reveal">
+    <h2>Ready to Start Learning?</h2>
+    <p>Pancow Learning Hub is 100% free. No account needed. Share this link with your friends — the world is yours.</p>
+    <a href="#subjects" class="btn-glow">Explore All Subjects →</a>
+  </div>
+</div>
+ 
+<!-- FOOTER -->
+<footer>
+  <div style="display:flex;align-items:center;gap:0.6rem;justify-content:center">
+    <svg width="32" height="32" viewBox="0 0 80 80" fill="none"><path d="M40 8 L70 62 L10 62 Z" fill="white"/><circle cx="54" cy="55" r="7" fill="#4f6ef7"/></svg>
+    <span class="logo-text">PANCOW</span>
+  </div>
+  <p>The World Is Yours · Free Science Learning for Everyone</p>
+  <div class="footer-links">
+    <a href="#subjects">Biology</a>
+    <a href="#subjects">Chemistry</a>
+    <a href="#subjects">Physics</a>
+    <a href="#notes">Notes</a>
+    <a href="#features">About</a>
+  </div>
+  <p style="margin-top:2rem">© 2025 Pancow Learning Hub. Open access for all students.</p>
+</footer>
+ 
+<!-- TOPIC PANELS -->
+<div class="panel-overlay" id="panel-overlay" onclick="closePanel(event)">
+  <div class="panel" id="panel-content">
+    <div class="panel-header">
+      <div class="panel-title" id="panel-title">Topics</div>
+      <button class="panel-close" onclick="closePanel(null, true)">✕</button>
+    </div>
+    <div class="topic-list" id="topic-list"></div>
+  </div>
+</div>
+ 
+<script>
+  const topics = {
+    biology: {
+      title: "🌿 Biology Topics",
+      color: "#00e5a0",
+      list: [
+        { name: "Cell Structure & Function", meta: "Organelles · Membranes · Transport" },
+        { name: "DNA, Genes & Inheritance", meta: "Replication · Genetics · Mutations" },
+        { name: "Photosynthesis & Respiration", meta: "Energy · Chloroplasts · ATP" },
+        { name: "Human Body Systems", meta: "Circulatory · Nervous · Digestive" },
+        { name: "Evolution & Natural Selection", meta: "Darwin · Adaptation · Speciation" },
+        { name: "Ecology & Ecosystems", meta: "Food Webs · Biomes · Cycles" },
+        { name: "Plant Biology", meta: "Transport · Growth · Reproduction" },
+        { name: "Microbiology & Immunity", meta: "Bacteria · Viruses · Antibodies" },
+        { name: "Past Papers — Biology", meta: "Practice Exams · Mark Schemes" },
+      ]
+    },
+    chemistry: {
+      title: "⚗️ Chemistry Topics",
+      color: "#ff8c42",
+      list: [
+        { name: "Atomic Structure", meta: "Protons · Electrons · Periodic Table" },
+        { name: "Chemical Bonding", meta: "Ionic · Covalent · Metallic" },
+        { name: "Stoichiometry & Moles", meta: "Equations · Calculations · Yield" },
+        { name: "Acids, Bases & Salts", meta: "pH · Neutralisation · Titration" },
+        { name: "Organic Chemistry", meta: "Hydrocarbons · Functional Groups" },
+        { name: "Chemical Equilibrium", meta: "Kc · Kp · Le Chatelier" },
+        { name: "Electrochemistry", meta: "Electrolysis · Galvanic Cells" },
+        { name: "Thermochemistry", meta: "Enthalpy · Hess's Law · Entropy" },
+        { name: "Past Papers — Chemistry", meta: "Practice Exams · Mark Schemes" },
+      ]
+    },
+    physics: {
+      title: "⚡ Physics Topics",
+      color: "#00d4ff",
+      list: [
+        { name: "Mechanics & Newton's Laws", meta: "Forces · Motion · Momentum" },
+        { name: "Energy & Work", meta: "KE · PE · Conservation" },
+        { name: "Waves & Optics", meta: "Reflection · Refraction · Interference" },
+        { name: "Electricity & Circuits", meta: "Ohm's Law · Series · Parallel" },
+        { name: "Magnetism & Electromagnetism", meta: "Fields · Induction · Motors" },
+        { name: "Thermal Physics", meta: "Heat Transfer · Gas Laws · Kinetic Theory" },
+        { name: "Nuclear Physics", meta: "Radioactivity · Fission · Fusion" },
+        { name: "Modern Physics", meta: "Quantum · Relativity · Particles" },
+        { name: "Past Papers — Physics", meta: "Practice Exams · Mark Schemes" },
+      ]
+    }
+  };
+ 
+  function openPanel(subject) {
+    const data = topics[subject];
+    document.getElementById('panel-title').textContent = data.title;
+    const list = document.getElementById('topic-list');
+    list.innerHTML = data.list.map(t => `
+      <div class="topic-item">
+        <div>
+          <div class="topic-name">${t.name}</div>
+          <div class="topic-meta">${t.meta}</div>
+        </div>
+        <div class="topic-arrow">
+          <svg viewBox="0 0 24 24"><path d="M8 5l8 7-8 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" fill="none"/></svg>
+        </div>
+      </div>
+    `).join('');
+    document.getElementById('panel-overlay').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+ 
+  function closePanel(e, force) {
+    if (force || (e && e.target === document.getElementById('panel-overlay'))) {
+      document.getElementById('panel-overlay').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+  }
+ 
+  // Scroll reveal
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
+ 
+
+
